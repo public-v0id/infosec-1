@@ -252,14 +252,12 @@ target/dependency-check-report.html
 ### 7.1. SAST — SpotBugs / Find Security Bugs
 
 **Скриншот результата проверки:**
-
-<!-- Вставить скриншот успешного запуска SpotBugs из GitHub Actions -->
+![Image alt](raw/master/image/SAST.jpg)
 
 ### 7.2. SCA — OWASP Dependency-Check
 
 **Скриншот результата проверки:**
-
-<!-- Вставить скриншот запуска Dependency-Check из GitHub Actions -->
+![Image alt](raw/master/image/SCA.jpg)
 
 ### 7.3. Отчёты анализа
 
