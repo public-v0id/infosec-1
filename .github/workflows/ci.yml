@@ -89,7 +89,6 @@ jobs:
       - name: Scan dependencies
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-          OSSINDEX_USER: ${{ secrets.GUIDE_EMAIL }}
           OSSINDEX_TOKEN: ${{ secrets.GUIDE_PAT }}
         run: >
           mvn -B -ntp
@@ -98,8 +97,7 @@ jobs:
           -DfailBuildOnCVSS=7
           -DnvdApiKeyEnvironmentVariable=NVD_API_KEY
           -DossIndexAnalyzerUrl=https://api.guide.sonatype.com
-          -DossIndexAnalyzerUsername="$OSSINDEX_USER"
-          -DossIndexAnalyzerPassword="$OSSINDEX_TOKEN"
+          -DossIndexPassword="$OSSINDEX_TOKEN"
 
       - name: Upload SCA reports
         if: always()
