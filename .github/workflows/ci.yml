@@ -89,12 +89,17 @@ jobs:
       - name: Scan dependencies
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          OSSINDEX_USER: ${{ secrets.GUIDE_EMAIL }}
+          OSSINDEX_TOKEN: ${{ secrets.GUIDE_PAT }}
         run: >
           mvn -B -ntp
           org.owasp:dependency-check-maven:13.0.0:check
           -Dformat=ALL
           -DfailBuildOnCVSS=7
-          -DnvdApiKey="$NVD_API_KEY"
+          -DnvdApiKeyEnvironmentVariable=NVD_API_KEY
+          -DossIndexAnalyzerUrl=https://api.guide.sonatype.com
+          -DossIndexAnalyzerUsername="$OSSINDEX_USER"
+          -DossIndexAnalyzerPassword="$OSSINDEX_TOKEN"
 
       - name: Upload SCA reports
         if: always()
