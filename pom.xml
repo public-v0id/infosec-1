@@ -24,7 +24,9 @@
     <properties>
         <java.version>21</java.version>
 
-        <!-- Overrides for versions not yet fixed in the Spring Boot BOM -->
+        <jackson-2-bom.version>2.21.10</jackson-2-bom.version>
+        <jackson-bom.version>3.1.10</jackson-bom.version>
+
         <hibernate.version>7.4.18.Final</hibernate.version>
         <postgresql.version>42.7.15</postgresql.version>
         <tomcat.version>11.0.29</tomcat.version>
@@ -77,7 +79,7 @@
 
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
-            <artifactId>jjwt-jackson</artifactId>
+            <artifactId>jjwt-gson</artifactId>
             <version>0.12.6</version>
             <scope>runtime</scope>
         </dependency>
@@ -87,12 +89,6 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-text</artifactId>
             <version>1.13.1</version>
-        </dependency>
-
-        <!-- Jackson 2 compatibility -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-jackson2</artifactId>
         </dependency>
 
         <!-- Tests -->
