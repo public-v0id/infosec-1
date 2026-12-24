@@ -50,6 +50,7 @@ public class JwtService {
     private Claims parseToken(String token) {
         return Jwts.parser()
                 .verifyWith(key)
+                .zip().clear().and()
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
