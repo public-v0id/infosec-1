@@ -19,4 +19,38 @@
         <cve>CVE-2026-47838</cve>
     </suppress>
 
+    <suppress>
+        <notes>
+            Spring Security 7.2.1 is not listed as affected
+            in the official Spring security advisories.
+        </notes>
+        <packageUrl regex="true">
+            ^pkg:maven/org\.springframework\.security/spring-security-crypto@7\.2\.1$
+        </packageUrl>
+        <cve>CVE-2026-47842</cve>
+    </suppress>
+
+    <suppress>
+        <notes>
+            Spring Security 7.2.1 is not listed as affected
+            in the official Spring security advisories.
+        </notes>
+        <packageUrl regex="true">
+            ^pkg:maven/org\.springframework\.security/spring-security-web@7\.2\.1$
+        </packageUrl>
+        <cve>CVE-2026-47838</cve>
+    </suppress>
+
+    <suppress>
+        <notes>
+            JJWT decompression is disabled via JwtParserBuilder.zip().clear().
+            Application accepts signed JWTs using parseSignedClaims()
+            and does not process compressed JWE tokens.
+        </notes>
+        <packageUrl regex="true">
+            ^pkg:maven/io\.jsonwebtoken/jjwt-impl@0\.12\.7$
+        </packageUrl>
+        <cve>CVE-2026-142242</cve>
+    </suppress>
+
 </suppressions>
